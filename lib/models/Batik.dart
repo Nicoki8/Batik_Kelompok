@@ -36,5 +36,5 @@ const daftarBatik = [
   Batik(11, "Pa'tedong", 'Sulawesi', 'Toraja',
       'Dari ukiran kepala kerbau, melambangkan kemakmuran dan kerja keras.'),
   Batik(12, 'Cendrawasih', 'Papua', 'Papua',
-      'Burung cendrawasih melambangkan keindahan alam Papua.', populer: true),
+      'Burung cendrawasih melambangkan keindahan alam Papua.', populer: true), 
 ];
