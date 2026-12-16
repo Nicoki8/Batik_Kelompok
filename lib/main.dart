@@ -1,28 +1,41 @@
 import 'package:flutter/material.dart';
-import 'Screens/main_screen.dart';
+import 'home_screen.dart';
+import 'catalog_screen.dart';
+import 'favorite_screen.dart';
 
-void main() {
-  runApp(const MyApp());
+class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
+
+  @override
+  State<MainScreen> createState() => _MainScreenState();
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class _MainScreenState extends State<MainScreen> {
+  int index = 0;
+  String daerah = 'Semua';
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Batik Nusantara',
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1B2A4A),
-          primary: const Color(0xFF1B2A4A),
-          secondary: const Color(0xFFC88A36),
-        ),
-        scaffoldBackgroundColor: const Color(0xFFFAF6EE),
+    final halaman = [
+      HomeScreen(onDaerah: (d) => setState(() {
+            daerah = d;
+            index = 1;
+          })),
+      CatalogScreen(daerah: daerah, onDaerah: (d) => setState(() => daerah = d)),
+      const FavoriteScreen(),
+    ];
+    return Scaffold(
+      appBar: AppBar(title: const Text('Batik Nusantara')),
+      body: halaman[index],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: index,
+        onDestinationSelected: (i) => setState(() => index = i),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home), label: 'Beranda'),
+          NavigationDestination(icon: Icon(Icons.search), label: 'Katalog'),
+          NavigationDestination(icon: Icon(Icons.favorite), label: 'Favorit'),
+        ],
       ),
-      home: const MainScreen(),
     );
   }
 }
