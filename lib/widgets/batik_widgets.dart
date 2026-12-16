@@ -1,6 +1,74 @@
 import 'package:flutter/material.dart';
 import '../models/Batik.dart';
-import '../models/article.dart';
+import '../Screens/detail_screen.dart';
+import '../services/favorite_service.dart';
+
+class BatikGrid extends StatelessWidget {
+  final List<Batik> items;
+
+  const BatikGrid(this.items, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder(
+      valueListenable: FavoriteService.ids,
+      builder: (context, ids, _) {
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: items.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            childAspectRatio: 0.78,
+          ),
+          itemBuilder: (context, index) {
+            final batik = items[index];
+            return BatikCard(
+              batik: batik,
+              isFavorite: ids.contains(batik.id),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => DetailScreen(batik)),
+                );
+              },
+              onFavoriteTap: () => FavoriteService.toggle(batik.id),
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class GambarMotif extends StatelessWidget {
+  final Batik batik;
+
+  const GambarMotif(this.batik, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      batik.imagePath,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return Container(
+          color: Colors.brown.shade100,
+          child: const Center(
+            child: Icon(
+              Icons.image_not_supported,
+              size: 48,
+              color: Colors.brown,
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
 
 class BatikCard extends StatelessWidget {
   final Batik batik;
@@ -50,7 +118,7 @@ class BatikCard extends StatelessWidget {
                     right: 6,
                     child: CircleAvatar(
                       radius: 16,
-                      backgroundColor: Colors.white.withValues(alpha: 0.85),
+                      backgroundColor: Colors.white.withAlpha(217),
                       child: IconButton(
                         padding: EdgeInsets.zero,
                         iconSize: 18,
@@ -90,77 +158,6 @@ class BatikCard extends StatelessWidget {
                     ),
                   ),
                 ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class ArticleCard extends StatelessWidget {
-  final Article article;
-  final VoidCallback onTap;
-
-  const ArticleCard({
-    super.key,
-    required this.article,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Row(
-          children: [
-            SizedBox(
-              width: 100,
-              height: 100,
-              child: Image.asset(
-                article.imagePath,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    color: Colors.brown.shade100,
-                    child: const Icon(Icons.article, color: Colors.brown),
-                  );
-                },
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      article.judul,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      article.ringkasan,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                  ],
-                ),
               ),
             ),
           ],

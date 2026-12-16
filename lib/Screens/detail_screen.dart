@@ -20,7 +20,11 @@ class DetailScreen extends StatelessWidget {
             Text('Asal: ${batik.asal} (${batik.daerah})'),
             const SizedBox(height: 16),
             Text('Filosofi & Makna', style: judul),
-            Text(batik.filosofi),
+            const SizedBox(height: 6),
+            Text(
+              batik.filosofi,
+              style: const TextStyle(height: 1.6),
+            ),
             const SizedBox(height: 16),
             Text('Teknik Pembuatan', style: judul),
             Wrap(spacing: 8, children: [for (final t in batik.teknik) Chip(label: Text(t))]),
